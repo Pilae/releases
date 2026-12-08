@@ -1,0 +1,8 @@
+{
+  "description": "A release with a field the schema does not define",
+  "now": "2026-12-08T00:00:00Z",
+  "expect": {
+    "check": "L1",
+    "rule": "schema"
+  }
+}

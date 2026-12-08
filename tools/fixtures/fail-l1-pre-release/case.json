@@ -1,0 +1,8 @@
+{
+  "description": "A listed version with a pre-release part",
+  "now": "2026-12-08T00:00:00Z",
+  "expect": {
+    "check": "L1",
+    "rule": "pre-release"
+  }
+}

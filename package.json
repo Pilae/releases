@@ -1,0 +1,17 @@
+{
+  "name": "pilae-releases",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Release index of the pilae agent and its checker",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "node tools/check.mjs --index releases.json",
+    "test": "node --test tools/check.test.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  }
+}

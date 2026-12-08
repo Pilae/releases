@@ -1,0 +1,72 @@
+# Pilae release index
+
+Rules for anyone, person or automation, who changes this repository.
+
+## What this repository holds
+
+| Path | Content |
+|---|---|
+| `releases.json` | The release index of the `pilae` agent: per environment the `stable` and `rollout` channels, the floor (`minVersion`) and the rollout rings; the listed releases with the SHA-256 and size of each archive; the component sets those releases pin (Docker Engine, containerd, Docker Compose, Traefik, frpc, restic); the withdrawn versions |
+| `schema/releases.schema.json` | The JSON Schema (draft 2020-12) of `releases.json` |
+| `tools/check.mjs` | The checker: the schema plus the rules a schema cannot express |
+| `tools/fixtures/` | Passing and failing example indexes; every failing one names the check and the rule it must break |
+| `.github/workflows/check.yml` | The `check` job, run on every pull request and on every push to `main` |
+
+The Pilae control plane imports `releases.json` from `main` and acts on it: a new `rollout` value starts a rollout, a
+moved `stable` changes what new machines install and what machines fall back to, a withdrawal stops a version
+everywhere. Machines never read this file; they receive what it says inside signed commands. The archives themselves
+are published as releases of [Pilae/agent](https://github.com/Pilae/agent).
+
+The repository starts without `releases.json`. The pull request of the first release creates it, with the `staging`
+environment only; `production` joins with the first release built for it. `check` passes while the file does not
+exist, and fails once the file has been on `main` and a change removes it.
+
+## How the index changes
+
+Every change is a pull request to `main`. Nobody pushes to `main` directly.
+
+| Change | Opened by |
+|---|---|
+| A new release entry, with `rollout` set to its version in every listed environment | The release workflow of the agent, through its publishing app |
+| `fastLane` and its reason | A founder |
+| `stable` moves | A founder, once the control plane shows the rollout of that version completed in that environment. Before the control plane first imports the index, no rollout exists and a move needs none |
+| `minVersion` moves | A founder |
+| A withdrawal (after moving `stable` and `rollout` off the version) | A founder |
+
+## Rules
+
+- **Only the founders merge.** Automation and other contributors open pull requests; they never merge them. A pull
+  request merges only with a green `check`.
+- **Digests come from the release.** Every archive's `sha256` and `sizeBytes` must equal the line of that version's
+  `SHA256SUMS` and its asset on the agent's release. Never type a digest by hand, never edit one after the release.
+- **Withdrawn entries are kept forever.** A release published in the last 12 months at or above the lowest
+  `minVersion` stays listed.
+- **Final versions only:** `MAJOR.MINOR.PATCH`, no leading `v`, no pre-release part.
+- **Never commit a secret**, not even in a test or an example. Credentials are referred to by name only.
+- Strict JSON: UTF-8, no duplicate keys, 64-bit integers (`sizeBytes`, `binarySizeBytes`) as decimal strings,
+  instants in RFC 3339 UTC (`2026-11-30T10:00:00Z`), durations in seconds (`"300s"`). Two-space indentation.
+
+## What `check` verifies
+
+| Check | What fails it |
+|---|---|
+| L1 | The file is not strict JSON, is larger than 1 MiB, or breaks the schema (fields, types, patterns, caps); a duplicate environment, release, component set, withdrawal, architecture, component, package or binary; releases not sorted ascending by version; a pre-release version; a release naming a component set the index does not hold, or a component set no release names; an archive above 64 MiB; health hints outside their bounds; waves not strictly ascending to 1; a Docker package URL outside its distribution's pool; a date that does not exist; a withdrawal removed; `releases.json` removed once it existed |
+| L3 | Per environment: `stable` or `rollout` not listed, or withdrawn; `rollout` below `stable` (an empty `rollout` is allowed); `minVersion` above `stable` |
+| L4 | A withdrawal's `replacement` (when not empty) not listed, withdrawn, or not above the withdrawn version |
+| L5 | A release removed while it is at or above the lowest `minVersion` and was published in the last 12 months, unless the index already lists the maximum of 64 releases |
+
+The control plane repeats these checks when it imports a commit and refuses an index that fails them.
+
+## Changing the schema or the checker
+
+- A pull request that changes what `check` accepts adds or changes a fixture in `tools/fixtures/`: a folder with
+  `case.json` (`description`, `now`, and `expect`: `null` or `{"check": "L3", "rule": "rollout-listed"}`), the
+  `releases.json` under test, and `base.json` when the case compares with a previous index.
+- CI is the test bench: `check` runs the fixtures on every pull request.
+- GitHub Actions are pinned to a full commit SHA, with the version in a trailing comment.
+
+## Commits and pull requests
+
+- Conventional Commits, one line (`feat: …`, `fix: …`, `chore: …`), squash-merged.
+- The pull request body says what changes and which fixtures prove it.
+- Everything in this repository is public: plain, professional English; no internal names, links or ticket numbers.

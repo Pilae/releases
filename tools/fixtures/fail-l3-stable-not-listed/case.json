@@ -1,0 +1,8 @@
+{
+  "description": "staging stable names a version the index does not list",
+  "now": "2026-12-08T00:00:00Z",
+  "expect": {
+    "check": "L3",
+    "rule": "stable-listed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "description": "Waves that do not end at 1",
+  "now": "2026-12-08T00:00:00Z",
+  "expect": {
+    "check": "L1",
+    "rule": "waves"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "description": "A Traefik image from another repository",
+  "now": "2026-12-08T00:00:00Z",
+  "expect": {
+    "check": "L1",
+    "rule": "schema"
+  }
+}

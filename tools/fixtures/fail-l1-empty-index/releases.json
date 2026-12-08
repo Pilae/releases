@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "environments": [
+    {
+      "name": "staging",
+      "stable": "0.1.0",
+      "rollout": "",
+      "minVersion": "0.1.0"
+    }
+  ],
+  "releases": [],
+  "componentSets": [],
+  "withdrawn": []
+}
