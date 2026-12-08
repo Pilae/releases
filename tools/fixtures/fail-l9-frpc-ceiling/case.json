@@ -1,0 +1,8 @@
+{
+  "description": "frpc 0.78.0, at the excluded upper bound",
+  "now": "2026-12-08T00:00:00Z",
+  "expect": {
+    "check": "L9",
+    "rule": "frpc-range"
+  }
+}

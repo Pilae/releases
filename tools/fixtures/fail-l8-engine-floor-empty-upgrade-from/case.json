@@ -1,0 +1,8 @@
+{
+  "description": "An empty minUpgradeFrom lets 0.1.0 (the floor) update to 0.3.0",
+  "now": "2026-12-08T00:00:00Z",
+  "expect": {
+    "check": "L8",
+    "rule": "engine-floor"
+  }
+}

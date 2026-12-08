@@ -1,0 +1,8 @@
+{
+  "description": "The state-formats.json names another release's version",
+  "now": "2026-12-08T00:00:00Z",
+  "expect": {
+    "check": "L6",
+    "rule": "state-formats-form"
+  }
+}
