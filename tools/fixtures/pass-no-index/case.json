@@ -1,0 +1,5 @@
+{
+  "description": "No index on the branch and none before: nothing to check",
+  "now": "2026-12-08T00:00:00Z",
+  "expect": null
+}

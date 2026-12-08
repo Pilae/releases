@@ -1,0 +1,63 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+
+      - name: Install the checker
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Test the schema and the checker against the fixtures
+        run: npm test
+
+      - name: Find the previous index
+        id: base
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          case "$EVENT_NAME" in
+            pull_request) base="origin/$BASE_REF" ;;
+            push) base="$BEFORE" ;;
+            *) base="" ;;
+          esac
+          if [ -n "$base" ] && git rev-parse --quiet --verify "$base^{commit}" >/dev/null \
+            && git cat-file -e "$base:releases.json" 2>/dev/null; then
+            git show "$base:releases.json" > "$RUNNER_TEMP/base-releases.json"
+            echo "path=$RUNNER_TEMP/base-releases.json" >> "$GITHUB_OUTPUT"
+            echo "Comparing with releases.json at $base"
+          else
+            echo "No previous releases.json to compare with"
+          fi
+
+      - name: Check releases.json
+        env:
+          BASE_PATH: ${{ steps.base.outputs.path }}
+        run: |
+          set --
+          if [ -n "$BASE_PATH" ]; then set -- --base "$BASE_PATH"; fi
+          node tools/check.mjs --index releases.json "$@"

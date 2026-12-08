@@ -1,0 +1,451 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Pilae/releases/main/schema/releases.schema.json",
+  "title": "Pilae release index",
+  "description": "The release index releases.json, schemaVersion 1. Rules a JSON Schema cannot express (uniqueness by key, version order, references, numeric bounds of decimal strings and durations, channel and withdrawal rules, retention) are enforced by tools/check.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "environments", "releases", "componentSets", "withdrawn"],
+  "properties": {
+    "schemaVersion": {
+      "description": "Format version of the index. A reader that does not know a higher version refuses the index.",
+      "const": 1
+    },
+    "environments": {
+      "description": "Channels, floor and rings per environment. Unique by name.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "$ref": "#/$defs/environmentChannels" }
+    },
+    "releases": {
+      "description": "Versions that may be installed. Unique by version, sorted ascending by SemVer precedence, no pre-release part.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": { "$ref": "#/$defs/release" }
+    },
+    "componentSets": {
+      "description": "Pinned component versions. Unique by id; only sets that a listed release references.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/componentSet" }
+    },
+    "withdrawn": {
+      "description": "Versions nobody may install. Unique by version; an entry is never removed.",
+      "type": "array",
+      "maxItems": 256,
+      "items": { "$ref": "#/$defs/withdrawnEntry" }
+    }
+  },
+  "$defs": {
+    "version": {
+      "description": "A release version: SemVer 2.0.0 MAJOR.MINOR.PATCH, without a leading v and without a pre-release part.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "versionOrEmpty": {
+      "description": "A release version, or the empty string.",
+      "type": "string",
+      "pattern": "^((0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*))?$"
+    },
+    "componentVersion": {
+      "description": "An upstream component version, without a leading v when a digit follows it.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "not": { "type": "string", "pattern": "^v[0-9]" }
+    },
+    "timestamp": {
+      "description": "An instant: RFC 3339 in UTC with the Z suffix and 0, 3, 6 or 9 fractional digits.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{3}|\\.[0-9]{6}|\\.[0-9]{9})?Z$"
+    },
+    "duration": {
+      "description": "A duration in seconds with up to 9 fractional digits and the s suffix, such as 300s.",
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]{1,9})?s$"
+    },
+    "digest": {
+      "description": "A SHA-256 digest: sha256: followed by 64 lowercase hexadecimal characters.",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "sizeBytes": {
+      "description": "A size in bytes, a 64-bit integer written as a decimal string: 1 to 19 digits, at least 1, so that it fits an unsigned 64-bit integer.",
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,18}$"
+    },
+    "httpsUrl": {
+      "description": "An https URL.",
+      "type": "string",
+      "pattern": "^https://[^\\s]+$",
+      "maxLength": 512
+    },
+    "arch": {
+      "description": "A CPU architecture.",
+      "enum": ["amd64", "arm64"]
+    },
+    "componentSetId": {
+      "description": "A component set id, such as cs-2026-11-30 or cs-2026-11-30-2.",
+      "type": "string",
+      "pattern": "^cs-[0-9]{4}-[0-9]{2}-[0-9]{2}(-[0-9]+)?$"
+    },
+    "publicReason": {
+      "description": "A short public reason in English.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "environmentChannels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "stable", "rollout", "minVersion"],
+      "properties": {
+        "name": {
+          "description": "The environment.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,15}$"
+        },
+        "stable": {
+          "description": "The stable channel: the install default and the rescue target. A listed version that is not withdrawn.",
+          "$ref": "#/$defs/version"
+        },
+        "rollout": {
+          "description": "The rollout channel: a listed version, not withdrawn and not below stable, or the empty string.",
+          "$ref": "#/$defs/versionOrEmpty"
+        },
+        "fastLane": {
+          "description": "The rollout that the rollout channel creates runs on the fast lane. Requires fastLaneReason.",
+          "type": "boolean"
+        },
+        "fastLaneReason": {
+          "description": "Why the rollout runs on the fast lane.",
+          "type": "string",
+          "maxLength": 256
+        },
+        "minVersion": {
+          "description": "The floor: nothing below it is installed. Not above stable.",
+          "$ref": "#/$defs/version"
+        },
+        "rings": { "$ref": "#/$defs/ringSettings" }
+      },
+      "if": {
+        "type": "object",
+        "required": ["fastLane"],
+        "properties": { "fastLane": { "const": true } }
+      },
+      "then": {
+        "type": "object",
+        "required": ["fastLaneReason"],
+        "properties": { "fastLaneReason": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "ringSettings": {
+      "description": "Ring sizes, waves and soak times of rollouts in this environment. An absent field takes its default.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ring1Fraction": {
+          "description": "Fraction of the fleet in ring 1 (default 0.01).",
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.05
+        },
+        "ring1Min": {
+          "description": "Minimum number of machines in ring 1 (default 5).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "ring1Max": {
+          "description": "Maximum number of machines in ring 1 (default 50).",
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 200
+        },
+        "waves": {
+          "description": "Fractions of the fleet reached by each wave, strictly ascending and ending at 1 (default [0.1, 0.25, 0.5, 1]).",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+        },
+        "soakRing0": {
+          "description": "Soak time in ring 0 (default 24 h).",
+          "$ref": "#/$defs/duration"
+        },
+        "soakRing1": {
+          "description": "Soak time in ring 1 (default 48 h).",
+          "$ref": "#/$defs/duration"
+        },
+        "waveInterval": {
+          "description": "Time between waves (default 6 h).",
+          "$ref": "#/$defs/duration"
+        }
+      }
+    },
+    "artifactRef": {
+      "description": "A release archive for one architecture.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "sha256", "sizeBytes", "binarySha256", "binarySizeBytes", "arch"],
+      "properties": {
+        "url": { "$ref": "#/$defs/httpsUrl" },
+        "sha256": { "$ref": "#/$defs/digest" },
+        "sizeBytes": {
+          "description": "Size of the archive, 1 to 67108864 bytes.",
+          "$ref": "#/$defs/sizeBytes"
+        },
+        "binarySha256": {
+          "description": "SHA-256 of the pilae member of the archive.",
+          "$ref": "#/$defs/digest"
+        },
+        "binarySizeBytes": {
+          "description": "Size of the pilae member of the archive.",
+          "$ref": "#/$defs/sizeBytes"
+        },
+        "arch": { "$ref": "#/$defs/arch" }
+      }
+    },
+    "healthHints": {
+      "description": "Release-specific health bounds. Absent: the defaults.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "connectTimeout": {
+          "description": "60s to 900s.",
+          "$ref": "#/$defs/duration"
+        },
+        "stableWindow": {
+          "description": "60s to 600s.",
+          "$ref": "#/$defs/duration"
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "publishedAt",
+        "sourceCommit",
+        "protocolRev",
+        "artifacts",
+        "componentSet",
+        "minUpgradeFrom",
+        "minGateVersion",
+        "notesUrl"
+      ],
+      "properties": {
+        "version": { "$ref": "#/$defs/version" },
+        "publishedAt": {
+          "description": "When the version release was published.",
+          "$ref": "#/$defs/timestamp"
+        },
+        "sourceCommit": {
+          "description": "Git commit of the version tag: 40 lowercase hexadecimal characters.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "protocolRev": {
+          "description": "Protocol revision of the binary.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "artifacts": {
+          "description": "The archives, unique by arch.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/artifactRef" }
+        },
+        "componentSet": {
+          "description": "The id of an entry of componentSets.",
+          "$ref": "#/$defs/componentSetId"
+        },
+        "minUpgradeFrom": {
+          "description": "Lowest running version that may update to this one directly; empty: any version at or above the floor.",
+          "$ref": "#/$defs/versionOrEmpty"
+        },
+        "minGateVersion": {
+          "description": "Lowest gate version this release drives; empty: this version's MAJOR.MINOR.0.",
+          "$ref": "#/$defs/versionOrEmpty"
+        },
+        "healthHints": { "$ref": "#/$defs/healthHints" },
+        "notesUrl": {
+          "description": "Release notes: an https URL of at most 256 characters, or the empty string.",
+          "type": "string",
+          "pattern": "^(https://[^\\s]+)?$",
+          "maxLength": 256
+        }
+      }
+    },
+    "componentPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {
+          "enum": ["docker-engine", "containerd", "docker-compose", "traefik", "frpc", "restic"]
+        },
+        "version": { "$ref": "#/$defs/componentVersion" }
+      }
+    },
+    "debPackage": {
+      "description": "A Debian package from download.docker.com. Unique by (name, distro, codename, arch).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "name", "distro", "codename", "arch", "version", "url", "sha256", "sizeBytes"],
+      "properties": {
+        "component": { "enum": ["docker-engine", "docker-compose"] },
+        "name": { "enum": ["docker-ce", "docker-ce-cli", "containerd.io", "docker-compose-plugin"] },
+        "distro": { "enum": ["debian", "ubuntu"] },
+        "codename": { "enum": ["bookworm", "trixie", "noble"] },
+        "arch": { "$ref": "#/$defs/arch" },
+        "version": {
+          "description": "The exact Debian version, with its epoch when it has one.",
+          "type": "string",
+          "pattern": "^([0-9]+:)?[0-9][A-Za-z0-9.+~-]*$"
+        },
+        "url": {
+          "description": "Under https://download.docker.com/linux/<distro>/dists/<codename>/pool/stable/<arch>/.",
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "sha256": { "$ref": "#/$defs/digest" },
+        "sizeBytes": { "$ref": "#/$defs/sizeBytes" }
+      }
+    },
+    "binaryArtifact": {
+      "description": "An upstream binary. Unique by (component, arch).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component",
+        "version",
+        "arch",
+        "url",
+        "sha256",
+        "sizeBytes",
+        "format",
+        "member",
+        "binarySha256",
+        "binarySizeBytes"
+      ],
+      "properties": {
+        "component": { "enum": ["frpc", "restic"] },
+        "version": { "$ref": "#/$defs/componentVersion" },
+        "arch": { "$ref": "#/$defs/arch" },
+        "url": { "$ref": "#/$defs/httpsUrl" },
+        "sha256": {
+          "description": "SHA-256 of the download.",
+          "$ref": "#/$defs/digest"
+        },
+        "sizeBytes": {
+          "description": "Size of the download.",
+          "$ref": "#/$defs/sizeBytes"
+        },
+        "format": { "enum": ["tar.gz", "bz2", "raw"] },
+        "member": {
+          "description": "Path of the binary inside a tar archive; the empty string for the other formats.",
+          "type": "string",
+          "maxLength": 256
+        },
+        "binarySha256": { "$ref": "#/$defs/digest" },
+        "binarySizeBytes": { "$ref": "#/$defs/sizeBytes" }
+      },
+      "if": {
+        "type": "object",
+        "required": ["format"],
+        "properties": { "format": { "const": "tar.gz" } }
+      },
+      "then": {
+        "type": "object",
+        "properties": { "member": { "type": "string", "minLength": 1 } }
+      },
+      "else": {
+        "type": "object",
+        "properties": { "member": { "const": "" } }
+      }
+    },
+    "platformDigest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["arch", "digest"],
+      "properties": {
+        "arch": { "$ref": "#/$defs/arch" },
+        "digest": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "imageArtifact": {
+      "description": "A container image, by digest.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "version", "reference", "digest", "platformDigests"],
+      "properties": {
+        "component": { "enum": ["traefik"] },
+        "version": { "$ref": "#/$defs/componentVersion" },
+        "reference": { "const": "docker.io/library/traefik" },
+        "digest": {
+          "description": "The OCI image index digest.",
+          "$ref": "#/$defs/digest"
+        },
+        "platformDigests": {
+          "description": "Per-architecture manifest digests, unique by arch.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/platformDigest" }
+        }
+      }
+    },
+    "componentSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "components", "packages", "binaries", "images", "engineFloor"],
+      "properties": {
+        "id": { "$ref": "#/$defs/componentSetId" },
+        "components": {
+          "description": "The pins, unique by name.",
+          "type": "array",
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/componentPin" }
+        },
+        "packages": {
+          "type": "array",
+          "maxItems": 64,
+          "items": { "$ref": "#/$defs/debPackage" }
+        },
+        "binaries": {
+          "type": "array",
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/binaryArtifact" }
+        },
+        "images": {
+          "type": "array",
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/imageArtifact" }
+        },
+        "engineFloor": {
+          "description": "Lowest preinstalled Docker Engine accepted.",
+          "$ref": "#/$defs/componentVersion"
+        }
+      }
+    },
+    "withdrawnEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "withdrawnAt", "reason", "replacement"],
+      "properties": {
+        "version": { "$ref": "#/$defs/version" },
+        "withdrawnAt": { "$ref": "#/$defs/timestamp" },
+        "reason": { "$ref": "#/$defs/publicReason" },
+        "replacement": {
+          "description": "A listed version above the withdrawn one and not withdrawn, or the empty string.",
+          "$ref": "#/$defs/versionOrEmpty"
+        }
+      }
+    }
+  }
+}

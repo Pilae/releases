@@ -1,0 +1,5 @@
+{
+  "description": "A release published more than 12 months ago leaves the index",
+  "now": "2026-12-08T00:00:00Z",
+  "expect": null
+}
