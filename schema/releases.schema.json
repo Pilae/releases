@@ -73,9 +73,9 @@
       "pattern": "^sha256:[0-9a-f]{64}$"
     },
     "sizeBytes": {
-      "description": "A size in bytes, a 64-bit integer written as a decimal string, at least 1.",
+      "description": "A size in bytes, a 64-bit integer written as a decimal string: 1 to 19 digits, at least 1, so that it fits an unsigned 64-bit integer.",
       "type": "string",
-      "pattern": "^[1-9][0-9]{0,19}$"
+      "pattern": "^[1-9][0-9]{0,18}$"
     },
     "httpsUrl": {
       "description": "An https URL.",

@@ -178,6 +178,20 @@ function isObject(value) {
 
 // ---------- L1 ----------
 
+// True when `url` names a file directly under `prefix`: already in normal form (no dot segments or backslashes a
+// client would resolve elsewhere), with no query or fragment, and no further path segment.
+export function isFileUnder(url, prefix) {
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return false;
+  }
+  if (parsed.href !== url || parsed.search !== '' || parsed.hash !== '' || !url.startsWith(prefix)) return false;
+  const name = url.slice(prefix.length);
+  return name !== '' && !name.includes('/');
+}
+
 function checkPreRelease(index, report) {
   const fields = [];
   list(index.environments).forEach((env, i) => {
@@ -282,7 +296,7 @@ function checkStructure(index, base, report) {
     );
     set.packages.forEach((pkg, j) => {
       const prefix = `https://download.docker.com/linux/${pkg.distro}/dists/${pkg.codename}/pool/stable/${pkg.arch}/`;
-      if (!pkg.url.startsWith(prefix) || pkg.url.length === prefix.length) {
+      if (!isFileUnder(pkg.url, prefix)) {
         report.add('L1', 'package-url', `${field}/packages/${j}/url`, `the URL is not a file under ${prefix}`);
       }
     });
@@ -414,6 +428,27 @@ export function checkIndex({ index, base = null, now = new Date() }) {
   return report.errors;
 }
 
+// Workflow command escaping: a failure names keys and values taken from the index, which must neither break a line
+// nor start a command of their own.
+function escapeData(text) {
+  return String(text).replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
+}
+
+function escapeProperty(text) {
+  return escapeData(text).replaceAll(':', '%3A').replaceAll(',', '%2C');
+}
+
+// The output lines of one failure: a log line, and an annotation when running in GitHub Actions.
+export function formatFailure(e, file, annotate) {
+  const where = e.field || '(file)';
+  const text = `${where}: ${e.message}`;
+  const lines = [`${e.check} ${e.code} ${e.rule} ${text.replaceAll('\r', '\\r').replaceAll('\n', '\\n')}`];
+  if (annotate) {
+    lines.push(`::error file=${escapeProperty(file)},title=${escapeProperty(`${e.check} ${e.rule}`)}::${escapeData(text)}`);
+  }
+  return lines;
+}
+
 function readOptional(file) {
   return file && existsSync(file) ? readFileSync(file) : null;
 }
@@ -457,9 +492,7 @@ function main(argv) {
   const errors = checkIndex({ index, base, now });
   const annotate = process.env.GITHUB_ACTIONS === 'true';
   for (const e of errors) {
-    const where = e.field || '(file)';
-    console.log(`${e.check} ${e.code} ${e.rule} ${where}: ${e.message}`);
-    if (annotate) console.log(`::error file=${options.index},title=${e.check} ${e.rule}::${where}: ${e.message}`);
+    for (const line of formatFailure(e, options.index, annotate)) console.log(line);
   }
   if (errors.length) {
     console.log(`${options.index}: ${errors.length} failure(s)`);

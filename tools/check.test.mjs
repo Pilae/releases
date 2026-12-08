@@ -17,6 +17,8 @@ import {
   checkIndex,
   compareVersions,
   duplicateKeys,
+  formatFailure,
+  isFileUnder,
   parseTimestamp,
   schemaValidator,
 } from './check.mjs';
@@ -111,6 +113,40 @@ describe('raw bytes', () => {
   });
 });
 
+describe('sizes', () => {
+  const valid = readCase('pass-full');
+
+  it('refuses a size that does not fit an unsigned 64-bit integer', () => {
+    const index = JSON.parse(valid.index.toString('utf8'));
+    index.releases[0].artifacts[0].binarySizeBytes = '18446744073709551616';
+    const errors = checkIndex({ index: Buffer.from(JSON.stringify(index)), now: new Date(valid.now) });
+    assert.deepEqual(errors.map((e) => [e.check, e.rule, e.field]), [['L1', 'schema', '/releases/0/artifacts/0/binarySizeBytes']]);
+  });
+});
+
+describe('output', () => {
+  it('keeps keys taken from the index on one line and out of workflow commands', () => {
+    const errors = checkIndex({ index: Buffer.from('{"a": 1, "x\\n::warning::injected": 2, "x\\n::warning::injected": 3}') });
+    const lines = errors.flatMap((e) => formatFailure(e, 'releases.json', true));
+    assert.ok(lines.length > 0);
+    for (const line of lines) {
+      assert.ok(!line.includes('\n') && !line.includes('\r'), line);
+      assert.ok(line.startsWith('L1 ') || line.startsWith('::error '), line);
+    }
+    assert.ok(lines.some((line) => line.startsWith('::error file=releases.json,title=L1 duplicate-key::')));
+  });
+
+  it('escapes the annotation data and properties', () => {
+    const [log, annotation] = formatFailure(
+      { check: 'L1', code: 'schema', rule: 'schema', field: '/a', message: '100% sure,\r\nnext: line' },
+      'dir:releases,json',
+      true,
+    );
+    assert.equal(log, 'L1 schema schema /a: 100% sure,\\r\\nnext: line');
+    assert.equal(annotation, '::error file=dir%3Areleases%2Cjson,title=L1 schema::/a: 100%25 sure,%0D%0Anext: line');
+  });
+});
+
 describe('retention at the cap', () => {
   const valid = readCase('pass-full');
   const index = JSON.parse(valid.index.toString('utf8'));
@@ -149,6 +185,19 @@ describe('helpers', () => {
     assert.equal(parseTimestamp('2028-02-29T00:00:00Z'), Date.UTC(2028, 1, 29));
     assert.equal(parseTimestamp('2026-02-29T00:00:00Z'), null);
     assert.equal(parseTimestamp('2026-12-08T24:00:00Z'), null);
+  });
+
+  it('accepts only a file directly under a URL prefix', () => {
+    const prefix = 'https://download.docker.com/linux/debian/dists/bookworm/pool/stable/amd64/';
+    assert.equal(isFileUnder(`${prefix}docker-ce_5%3a29.1.3-1~debian.12~bookworm_amd64.deb`, prefix), true);
+    assert.equal(isFileUnder(prefix, prefix), false);
+    assert.equal(isFileUnder(`${prefix}../arm64/docker-ce.deb`, prefix), false);
+    assert.equal(isFileUnder(`${prefix}%2e%2e/arm64/docker-ce.deb`, prefix), false);
+    assert.equal(isFileUnder(`${prefix}sub/docker-ce.deb`, prefix), false);
+    assert.equal(isFileUnder(`${prefix}docker-ce.deb?x=1`, prefix), false);
+    assert.equal(isFileUnder(`${prefix}docker-ce.deb#x`, prefix), false);
+    assert.equal(isFileUnder(`${prefix}a\\..\\..\\docker-ce.deb`, prefix), false);
+    assert.equal(isFileUnder('not a url', prefix), false);
   });
 
   it('finds duplicate keys with their JSON Pointer', () => {
