@@ -617,16 +617,19 @@ function checkEngineSkew(index, report) {
     if (!enginePins.has(entry.set.id)) enginePins.set(entry.set.id, pinOf(entry.set, entry.i, 'docker-engine', 'L8', 'engine', report));
     return enginePins.get(entry.set.id);
   };
+  // Every set pins the engine, whether or not a release may update from it.
+  for (const entry of sets.values()) enginePin(entry);
   const reported = new Set();
   for (const release of index.releases) {
     const own = sets.get(release.componentSet);
     const engineFloor = own && engineFloors.get(own.set.id);
     if (!engineFloor) continue;
-    // A release may update from every listed release at or above its minUpgradeFrom (empty: the lowest floor)
-    // and runs with its own set too.
+    // A release always runs with its own set, and may update from every listed release at or above its
+    // minUpgradeFrom (empty: the lowest floor), even when that range is empty (a release below the floor).
     const lowest = release.minUpgradeFrom || floor;
     for (const from of index.releases) {
-      if (compareVersions(from.version, lowest) < 0 || compareVersions(from.version, release.version) > 0) continue;
+      const inRange = compareVersions(from.version, lowest) >= 0 && compareVersions(from.version, release.version) <= 0;
+      if (from !== release && !inRange) continue;
       const fromSet = sets.get(from.componentSet);
       const pin = fromSet && enginePin(fromSet);
       if (!pin || compareComponentVersions(engineFloor, pin.version) <= 0) continue;
