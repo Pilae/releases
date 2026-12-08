@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "environments": [
+    {
+      "name": "staging",
+      "stable": "0.3.0",
+      "rollout": "",
+      "minVersion": "0.1.0"
+    }
+  ],
+  "releases": [
+    {
+      "version": "0.1.0",
+      "publishedAt": "2026-10-01T10:00:00Z",
+      "sourceCommit": "c267e72c151e95b2e8478cdf23829c431394c56d",
+      "protocolRev": 1,
+      "artifacts": [
+        {
+          "arch": "amd64",
+          "url": "https://github.com/Pilae/agent/releases/download/v0.1.0/pilae_0.1.0_linux_amd64.tar.gz",
+          "sha256": "sha256:0e7e0044ed63381d881700ff69600cb8afebc2067c437039a6b7e8f3901c4ad5",
+          "sizeBytes": "19034112",
+          "binarySha256": "sha256:a945d1c985860f7272fb979988fbdf801d68a1d4043363020b013d4081d6b29f",
+          "binarySizeBytes": "47185920"
+        },
+        {
+          "arch": "arm64",
+          "url": "https://github.com/Pilae/agent/releases/download/v0.1.0/pilae_0.1.0_linux_arm64.tar.gz",
+          "sha256": "sha256:14ad4d8bcc6453479ef4cf3ecb061e5e26ff7373af679e2978b714e8281e0548",
+          "sizeBytes": "17563648",
+          "binarySha256": "sha256:f7c6f00efee68fbe3e83907d9cad2956ebcc722e5ce9765b655b55a1892a0030",
+          "binarySizeBytes": "44040192"
+        }
+      ],
+      "componentSet": "cs-2026-01-10",
+      "minUpgradeFrom": "",
+      "minGateVersion": "",
+      "notesUrl": "https://github.com/Pilae/agent/releases/tag/v0.1.0"
+    },
+    {
+      "version": "0.2.0",
+      "publishedAt": "2026-11-01T10:00:00Z",
+      "sourceCommit": "9eae2fb88bb58cf4059d47252ca343678a46385d",
+      "protocolRev": 1,
+      "artifacts": [
+        {
+          "arch": "amd64",
+          "url": "https://github.com/Pilae/agent/releases/download/v0.2.0/pilae_0.2.0_linux_amd64.tar.gz",
+          "sha256": "sha256:026d09ad80b7a2ceacc21793cbbd494f3d3a480aa12ccff217d0d89227ffc260",
+          "sizeBytes": "19034112",
+          "binarySha256": "sha256:6431dbcc057ac6e5d67c7a23f5a6c25d31452f4df70be7066afa9874d4075f50",
+          "binarySizeBytes": "47185920"
+        },
+        {
+          "arch": "arm64",
+          "url": "https://github.com/Pilae/agent/releases/download/v0.2.0/pilae_0.2.0_linux_arm64.tar.gz",
+          "sha256": "sha256:81463423e04f04cb0259be428e9304fb6ede8ac8db6f658dd66115dd3271faf6",
+          "sizeBytes": "17563648",
+          "binarySha256": "sha256:3695bfacd23c795c65a618dc5e3e9b05dad3f04e1b1a2f9c26e04bf1aa6df97c",
+          "binarySizeBytes": "44040192"
+        }
+      ],
+      "componentSet": "cs-2026-06-10",
+      "minUpgradeFrom": "0.1.0",
+      "minGateVersion": "0.1.0",
+      "notesUrl": "https://github.com/Pilae/agent/releases/tag/v0.2.0"
+    },
+    {
+      "version": "0.3.0",
+      "publishedAt": "2026-12-01T10:00:00Z",
+      "sourceCommit": "da954cfb064eb697502266c6627add9c2b2d7b61",
+      "protocolRev": 1,
+      "artifacts": [
+        {
+          "arch": "amd64",
+          "url": "https://github.com/Pilae/agent/releases/download/v0.3.0/pilae_0.3.0_linux_amd64.tar.gz",
+          "sha256": "sha256:976aeb4c8d6a8e8a9bf504dd28dceb4dec7a73ccfc7e8dfcfec5f57a6f2b608b",
+          "sizeBytes": "19034112",
+          "binarySha256": "sha256:dec86b08fe1b1ed4e83570fe3d89d3d70fd48ffd1a4fe439fe04b73b7b77d26a",
+          "binarySizeBytes": "47185920"
+        },
+        {
+          "arch": "arm64",
+          "url": "https://github.com/Pilae/agent/releases/download/v0.3.0/pilae_0.3.0_linux_arm64.tar.gz",
+          "sha256": "sha256:eef9937b51b9ab750a108240c519f3ff40b10b0911ae8c46d318e6e91a754891",
+          "sizeBytes": "17563648",
+          "binarySha256": "sha256:c802d7e0d46481d62f2615489a965103fb4ab899c084b911180c43696fea1886",
+          "binarySizeBytes": "44040192"
+        }
+      ],
+      "componentSet": "cs-2026-11-30",
+      "minUpgradeFrom": "",
+      "minGateVersion": "",
+      "notesUrl": "https://github.com/Pilae/agent/releases/tag/v0.3.0"
+    }
+  ],
+  "componentSets": [
+    {
+      "id": "cs-2026-01-10",
+      "engineFloor": "28.0.0",
+      "components": [
+        {
+          "name": "containerd",
+          "version": "2.2.1"
+        },
+        {
+          "name": "docker-compose",
+          "version": "5.3.0"
+        },
+        {
+          "name": "docker-engine",
+          "version": "28.5.0"
+        },
+        {
+          "name": "frpc",
+          "version": "0.72.0"
+        },
+        {
+          "name": "restic",
+          "version": "0.20.0"
+        },
+        {
+          "name": "traefik",
+          "version": "3.8.0"
+        }
+      ],
+      "packages": [],
+      "binaries": [],
+      "images": []
+    },
+    {
+      "id": "cs-2026-06-10",
+      "engineFloor": "28.0.0",
+      "components": [
+        {
+          "name": "containerd",
+          "version": "2.2.1"
+        },
+        {
+          "name": "docker-compose",
+          "version": "5.3.0"
+        },
+        {
+          "name": "docker-engine",
+          "version": "29.1.3"
+        },
+        {
+          "name": "frpc",
+          "version": "0.72.0"
+        },
+        {
+          "name": "restic",
+          "version": "0.20.0"
+        },
+        {
+          "name": "traefik",
+          "version": "3.8.0"
+        }
+      ],
+      "packages": [],
+      "binaries": [],
+      "images": []
+    },
+    {
+      "id": "cs-2026-11-30",
+      "engineFloor": "29.0.0",
+      "components": [
+        {
+          "name": "containerd",
+          "version": "2.2.1"
+        },
+        {
+          "name": "docker-compose",
+          "version": "5.3.0"
+        },
+        {
+          "name": "docker-engine",
+          "version": "29.1.3"
+        },
+        {
+          "name": "frpc",
+          "version": "0.72.0"
+        },
+        {
+          "name": "restic",
+          "version": "0.20.0"
+        },
+        {
+          "name": "traefik",
+          "version": "3.8.0"
+        }
+      ],
+      "packages": [],
+      "binaries": [],
+      "images": []
+    }
+  ],
+  "withdrawn": []
+}

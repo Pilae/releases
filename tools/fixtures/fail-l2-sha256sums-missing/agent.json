@@ -1,0 +1,19 @@
+{
+  "releases": {
+    "v0.1.0": {
+      "pilae_0.1.0_linux_amd64.tar.gz": {
+        "size": 19034112
+      },
+      "pilae_0.1.0_linux_arm64.tar.gz": {
+        "size": 17563648
+      },
+      "state-formats.json": {
+        "json": {
+          "schemaVersion": 1,
+          "version": "0.1.0",
+          "formats": []
+        }
+      }
+    }
+  }
+}

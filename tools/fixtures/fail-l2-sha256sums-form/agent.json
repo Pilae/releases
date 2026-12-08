@@ -1,0 +1,26 @@
+{
+  "releases": {
+    "v0.1.0": {
+      "pilae_0.1.0_linux_amd64.tar.gz": {
+        "size": 19034112
+      },
+      "pilae_0.1.0_linux_arm64.tar.gz": {
+        "size": 17563648
+      },
+      "state-formats.json": {
+        "json": {
+          "schemaVersion": 1,
+          "version": "0.1.0",
+          "formats": []
+        }
+      },
+      "SHA256SUMS": {
+        "lines": [
+          "8BDA6C7D1F4C99F3D1D42A3078A028B1799847BBBB12E242779DA4A46FC32E6B  PILAE_0.1.0_LINUX_AMD64.TAR.GZ",
+          "d137bc037c55bf0d384074953a38701b23c9c4b5f34a031ec8bdbd5b1e276e6b  pilae_0.1.0_linux_arm64.tar.gz",
+          "dcf84c927de20a00186337b6236cb60189f65c50cf46fc61bd51569a8a561300  state-formats.json"
+        ]
+      }
+    }
+  }
+}

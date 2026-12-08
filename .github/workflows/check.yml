@@ -54,9 +54,13 @@ jobs:
             echo "No previous releases.json to compare with"
           fi
 
+      # L2 and L6 read the releases of Pilae/agent through the GitHub API. While that repository is private they need
+      # AGENT_RELEASES_READ_TOKEN (read-only contents); once it is public the workflow token is enough.
       - name: Check releases.json
         env:
           BASE_PATH: ${{ steps.base.outputs.path }}
+          AGENT_RELEASES_READ_TOKEN: ${{ secrets.AGENT_RELEASES_READ_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set --
           if [ -n "$BASE_PATH" ]; then set -- --base "$BASE_PATH"; fi

@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "environments": [
+    {
+      "name": "staging",
+      "stable": "0.1.0",
+      "rollout": "",
+      "minVersion": "0.1.0"
+    }
+  ],
+  "releases": [
+    {
+      "version": "0.1.0",
+      "publishedAt": "2026-12-01T10:00:00Z",
+      "sourceCommit": "ae563216f6910a3f4a8223d06eea976456e53332",
+      "protocolRev": 1,
+      "artifacts": [
+        {
+          "arch": "amd64",
+          "url": "https://github.com/Pilae/agent/releases/download/v0.1.0/pilae_0.1.0_linux_amd64.tar.gz",
+          "sha256": "sha256:8bda6c7d1f4c99f3d1d42a3078a028b1799847bbbb12e242779da4a46fc32e6b",
+          "sizeBytes": "19034112",
+          "binarySha256": "sha256:24dbe85124dabee441ffa3963ed0bde72923076d83399c7a58676045dcb12f47",
+          "binarySizeBytes": "47185920"
+        },
+        {
+          "arch": "arm64",
+          "url": "https://github.com/Pilae/agent/releases/download/v0.1.0/pilae_0.1.0_linux_arm64.tar.gz",
+          "sha256": "sha256:d137bc037c55bf0d384074953a38701b23c9c4b5f34a031ec8bdbd5b1e276e6b",
+          "sizeBytes": "17563648",
+          "binarySha256": "sha256:6cdc9bef14f87ba0f643be580bf208e54954ff11a5d91d455e2c47d28d817809",
+          "binarySizeBytes": "44040192"
+        }
+      ],
+      "componentSet": "cs-2026-11-30",
+      "minUpgradeFrom": "",
+      "minGateVersion": "",
+      "notesUrl": "https://github.com/Pilae/agent/releases/tag/v0.1.0"
+    }
+  ],
+  "componentSets": [
+    {
+      "id": "cs-2026-11-30",
+      "engineFloor": "28.0.0",
+      "components": [
+        {
+          "name": "containerd",
+          "version": "2.2.1"
+        },
+        {
+          "name": "docker-compose",
+          "version": "5.3.0-rc.1"
+        },
+        {
+          "name": "docker-engine",
+          "version": "29.1.3"
+        },
+        {
+          "name": "frpc",
+          "version": "0.72.0"
+        },
+        {
+          "name": "restic",
+          "version": "0.20.0"
+        },
+        {
+          "name": "traefik",
+          "version": "3.8.0"
+        }
+      ],
+      "packages": [
+        {
+          "component": "docker-engine",
+          "name": "containerd.io",
+          "distro": "debian",
+          "codename": "bookworm",
+          "arch": "amd64",
+          "version": "2.2.1-1~debian.12~bookworm",
+          "url": "https://download.docker.com/linux/debian/dists/bookworm/pool/stable/amd64/containerd.io_2.2.1-1~debian.12~bookworm_amd64.deb",
+          "sha256": "sha256:23441fd30d6690d049b679ac6e4a541f4afadb0b4b79133ecaec2bdebfaab0ec",
+          "sizeBytes": "33554432"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce",
+          "distro": "debian",
+          "codename": "bookworm",
+          "arch": "amd64",
+          "version": "5:29.1.3-1~debian.12~bookworm",
+          "url": "https://download.docker.com/linux/debian/dists/bookworm/pool/stable/amd64/docker-ce_29.1.3-1~debian.12~bookworm_amd64.deb",
+          "sha256": "sha256:b35c527a1583264dc3dda1426eafd23a083d696e0058d1cc52e9376d8ad98885",
+          "sizeBytes": "20971520"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce-cli",
+          "distro": "debian",
+          "codename": "bookworm",
+          "arch": "amd64",
+          "version": "5:29.1.3-1~debian.12~bookworm",
+          "url": "https://download.docker.com/linux/debian/dists/bookworm/pool/stable/amd64/docker-ce-cli_29.1.3-1~debian.12~bookworm_amd64.deb",
+          "sha256": "sha256:b66e61f27d2ba4fb52d7790ce4ac1e49b520d626e93ed50d492dcb19bb7e6bfa",
+          "sizeBytes": "16777216"
+        },
+        {
+          "component": "docker-compose",
+          "name": "docker-compose-plugin",
+          "distro": "debian",
+          "codename": "bookworm",
+          "arch": "amd64",
+          "version": "5.3.0-1~debian.12~bookworm",
+          "url": "https://download.docker.com/linux/debian/dists/bookworm/pool/stable/amd64/docker-compose-plugin_5.3.0-1~debian.12~bookworm_amd64.deb",
+          "sha256": "sha256:6fa3799690138b00d4dd112624ea8534fed20074e550a3d2c3d19bf7384d373b",
+          "sizeBytes": "14680064"
+        }
+      ],
+      "binaries": [
+        {
+          "component": "frpc",
+          "version": "0.72.0",
+          "arch": "amd64",
+          "format": "tar.gz",
+          "url": "https://github.com/fatedier/frp/releases/download/v0.72.0/frp_0.72.0_linux_amd64.tar.gz",
+          "sha256": "sha256:f7402250ea7cb0160d801e46aafcf13ea4bd8db788dd72afc590e469b751e22d",
+          "sizeBytes": "14155776",
+          "member": "frp_0.72.0_linux_amd64/frpc",
+          "binarySha256": "sha256:379d301e9bb41146070ac4290d696c9c11c166fae9c77789f99149884abdf653",
+          "binarySizeBytes": "16252928"
+        },
+        {
+          "component": "restic",
+          "version": "0.20.0",
+          "arch": "amd64",
+          "format": "bz2",
+          "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_linux_amd64.bz2",
+          "sha256": "sha256:fc8f55ca3bcee83cebf1bb18a0cb5b73654a7b1d069b327f0e06aa040eca7701",
+          "sizeBytes": "9437184",
+          "member": "",
+          "binarySha256": "sha256:ddaf01ba0ce6a315604ad41bcf0673900fa04d867356fbba955debde2154b1b9",
+          "binarySizeBytes": "27262976"
+        }
+      ],
+      "images": [
+        {
+          "component": "traefik",
+          "version": "3.8.0",
+          "reference": "docker.io/library/traefik",
+          "digest": "sha256:6d17a310a1fea9f31dfffccd609e1e447c014d86bf4b3b99e593f9771da0656f",
+          "platformDigests": [
+            {
+              "arch": "amd64",
+              "digest": "sha256:f119d2123681f0bccafb0e6926f67e7ff4bb4ccd8e92c8d5c7b302a3f3839370"
+            },
+            {
+              "arch": "arm64",
+              "digest": "sha256:fa3d2b243320ddf8c706f2471ca55a7f4b885d0a61e106bd686b4e277a97291b"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "withdrawn": []
+}

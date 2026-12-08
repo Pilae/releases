@@ -1,0 +1,5 @@
+{
+  "description": "Only the newly listed release is read for its state formats",
+  "now": "2026-12-08T00:00:00Z",
+  "expect": null
+}
