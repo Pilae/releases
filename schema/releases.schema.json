@@ -306,9 +306,9 @@
         "codename": { "enum": ["bookworm", "trixie", "noble"] },
         "arch": { "$ref": "#/$defs/arch" },
         "version": {
-          "description": "The exact Debian version, with its epoch.",
+          "description": "The exact Debian version, with its epoch when it has one.",
           "type": "string",
-          "pattern": "^[0-9]+:[0-9][A-Za-z0-9.+~-]*$"
+          "pattern": "^([0-9]+:)?[0-9][A-Za-z0-9.+~-]*$"
         },
         "url": {
           "description": "Under https://download.docker.com/linux/<distro>/dists/<codename>/pool/stable/<arch>/.",
