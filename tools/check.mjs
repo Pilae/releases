@@ -8,8 +8,8 @@
 //   L3  channels of each environment
 //   L4  replacements of withdrawn versions
 //   L5  retention: a release at or above the floor published in the last 12 months stays listed
-//   L6  each newly listed release's minUpgradeFrom is at or above the first reader of every state format it writes
-//       (the release's state-formats.json)
+//   L6  each newly listed release's minUpgradeFrom is at or above the first reader of every changed state
+//       format it writes: format 2 or later in the release's state-formats.json (a new file, at format 1, sets no bound)
 //   L7  every component set pins Docker Compose 5.x, at or above 5.3.0
 //   L8  engine skew: each component set's engineFloor is at or below the Docker Engine pin of its own set and of the
 //       set of every release its release may update from
@@ -957,7 +957,8 @@ async function checkStateFormats(index, previous, read, client, report) {
     // An empty minUpgradeFrom lets any version at or above the floor update: the lowest minVersion bounds it.
     const lowest = release.minUpgradeFrom || floor;
     for (const entry of formats) {
-      if (compareVersions(lowest, entry.firstReadBy) >= 0) continue;
+      // Format 1 is a file that did not exist before: an older version ignores it, so it bounds nothing.
+      if (entry.format < 2 || compareVersions(lowest, entry.firstReadBy) >= 0) continue;
       const from = release.minUpgradeFrom ? `minUpgradeFrom ${lowest}` : `an empty minUpgradeFrom (the lowest minVersion is ${floor})`;
       report.add(
         'L6',

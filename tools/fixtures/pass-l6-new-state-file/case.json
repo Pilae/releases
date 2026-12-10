@@ -1,0 +1,5 @@
+{
+  "description": "The new release adds a state file, at format 1 and first read by itself, and may update from 0.1.0",
+  "now": "2026-12-08T00:00:00Z",
+  "expect": null
+}
