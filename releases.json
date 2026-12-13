@@ -4,7 +4,7 @@
     {
       "name": "staging",
       "stable": "0.1.0",
-      "rollout": "",
+      "rollout": "0.2.0",
       "minVersion": "0.1.0"
     }
   ],
@@ -36,6 +36,34 @@
       "minUpgradeFrom": "",
       "minGateVersion": "",
       "notesUrl": "https://github.com/Pilae/agent/releases/tag/v0.1.0"
+    },
+    {
+      "version": "0.2.0",
+      "publishedAt": "2026-12-13T00:39:56Z",
+      "sourceCommit": "2319fd15688d3be3db8fec13d9bdee0fb45ad0cd",
+      "protocolRev": 1,
+      "artifacts": [
+        {
+          "arch": "amd64",
+          "url": "https://github.com/Pilae/agent/releases/download/v0.2.0/pilae_0.2.0_linux_amd64.tar.gz",
+          "sha256": "sha256:1ab8558b555d2e797cc3d76ac68fbf41c1b8559b2faa71b2e1219f39c6e5b0c6",
+          "sizeBytes": "16377471",
+          "binarySha256": "sha256:5999d4de0b873359cceac9083ebfd4f9785486898eeb9412cfab399e0ec3edb3",
+          "binarySizeBytes": "41902240"
+        },
+        {
+          "arch": "arm64",
+          "url": "https://github.com/Pilae/agent/releases/download/v0.2.0/pilae_0.2.0_linux_arm64.tar.gz",
+          "sha256": "sha256:161f57a0dd509162831f2589ec383d875e14ec76691448bbe917e23bbf030242",
+          "sizeBytes": "14860691",
+          "binarySha256": "sha256:e5a2c4984a61ab21b8c130b636c1236ed30901a0ca235a3928141ac3499ffd7c",
+          "binarySizeBytes": "38469792"
+        }
+      ],
+      "componentSet": "cs-2026-12-11",
+      "minUpgradeFrom": "",
+      "minGateVersion": "",
+      "notesUrl": "https://github.com/Pilae/agent/releases/tag/v0.2.0"
     }
   ],
   "componentSets": [
@@ -398,6 +426,370 @@
             {
               "arch": "arm64",
               "digest": "sha256:080f52f1ac2e7f8803e456861c6435f37fb4291522bf1b8db7d65f99626775cf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-2026-12-11",
+      "engineFloor": "28.0.0",
+      "components": [
+        {
+          "name": "containerd",
+          "version": "2.4.3"
+        },
+        {
+          "name": "docker-compose",
+          "version": "5.8.1"
+        },
+        {
+          "name": "docker-engine",
+          "version": "29.10.2"
+        },
+        {
+          "name": "frpc",
+          "version": "0.72.0"
+        },
+        {
+          "name": "restic",
+          "version": "0.20.0"
+        },
+        {
+          "name": "traefik",
+          "version": "3.8.2"
+        }
+      ],
+      "packages": [
+        {
+          "component": "docker-engine",
+          "name": "containerd.io",
+          "distro": "debian",
+          "codename": "bookworm",
+          "arch": "amd64",
+          "version": "2.4.3-1~debian.12~bookworm",
+          "url": "https://download.docker.com/linux/debian/dists/bookworm/pool/stable/amd64/containerd.io_2.4.3-1~debian.12~bookworm_amd64.deb",
+          "sha256": "sha256:c33a2fcf3d6bab55bf49567d0455dd463b8a0058eea71f45590261c03e0f1a14",
+          "sizeBytes": "23314592"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce",
+          "distro": "debian",
+          "codename": "bookworm",
+          "arch": "amd64",
+          "version": "5:29.10.2-1~debian.12~bookworm",
+          "url": "https://download.docker.com/linux/debian/dists/bookworm/pool/stable/amd64/docker-ce_29.10.2-1~debian.12~bookworm_amd64.deb",
+          "sha256": "sha256:925975d8da0200d614bef652c25d72a4734077be4e24a28acceccc9c8c8776d8",
+          "sizeBytes": "24991276"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce-cli",
+          "distro": "debian",
+          "codename": "bookworm",
+          "arch": "amd64",
+          "version": "5:29.10.2-1~debian.12~bookworm",
+          "url": "https://download.docker.com/linux/debian/dists/bookworm/pool/stable/amd64/docker-ce-cli_29.10.2-1~debian.12~bookworm_amd64.deb",
+          "sha256": "sha256:a6e5b68281f6410909cb248cfd11d934a4824f2aa69763b32c580c7a6c12f16a",
+          "sizeBytes": "8622720"
+        },
+        {
+          "component": "docker-compose",
+          "name": "docker-compose-plugin",
+          "distro": "debian",
+          "codename": "bookworm",
+          "arch": "amd64",
+          "version": "5.8.1-1~debian.12~bookworm",
+          "url": "https://download.docker.com/linux/debian/dists/bookworm/pool/stable/amd64/docker-compose-plugin_5.8.1-1~debian.12~bookworm_amd64.deb",
+          "sha256": "sha256:cfb1c14e163b075f772f47c612ce703e8fc7d5db0bd827e1920ce35646f9b1a4",
+          "sizeBytes": "8497088"
+        },
+        {
+          "component": "docker-engine",
+          "name": "containerd.io",
+          "distro": "debian",
+          "codename": "bookworm",
+          "arch": "arm64",
+          "version": "2.4.3-1~debian.12~bookworm",
+          "url": "https://download.docker.com/linux/debian/dists/bookworm/pool/stable/arm64/containerd.io_2.4.3-1~debian.12~bookworm_arm64.deb",
+          "sha256": "sha256:85c5557ae88ec1720863d52db3b7991e3f455877970c71b01600a3766408f3a4",
+          "sizeBytes": "19616528"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce",
+          "distro": "debian",
+          "codename": "bookworm",
+          "arch": "arm64",
+          "version": "5:29.10.2-1~debian.12~bookworm",
+          "url": "https://download.docker.com/linux/debian/dists/bookworm/pool/stable/arm64/docker-ce_29.10.2-1~debian.12~bookworm_arm64.deb",
+          "sha256": "sha256:6f8e47517cba9d16e63d080d03cfdc32139ce258de8a90ab96a901fa88a0a41a",
+          "sizeBytes": "21384252"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce-cli",
+          "distro": "debian",
+          "codename": "bookworm",
+          "arch": "arm64",
+          "version": "5:29.10.2-1~debian.12~bookworm",
+          "url": "https://download.docker.com/linux/debian/dists/bookworm/pool/stable/arm64/docker-ce-cli_29.10.2-1~debian.12~bookworm_arm64.deb",
+          "sha256": "sha256:6ca0ebfa08811023513c24efc1920fedf80fbc9a76ffa0a40a61081a23b839a9",
+          "sizeBytes": "7414684"
+        },
+        {
+          "component": "docker-compose",
+          "name": "docker-compose-plugin",
+          "distro": "debian",
+          "codename": "bookworm",
+          "arch": "arm64",
+          "version": "5.8.1-1~debian.12~bookworm",
+          "url": "https://download.docker.com/linux/debian/dists/bookworm/pool/stable/arm64/docker-compose-plugin_5.8.1-1~debian.12~bookworm_arm64.deb",
+          "sha256": "sha256:567d0eb7d000cefd3ec22c5215cbef8ed23d23e7452756b397d6487a2db0fb60",
+          "sizeBytes": "7252644"
+        },
+        {
+          "component": "docker-engine",
+          "name": "containerd.io",
+          "distro": "debian",
+          "codename": "trixie",
+          "arch": "amd64",
+          "version": "2.4.3-1~debian.13~trixie",
+          "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/containerd.io_2.4.3-1~debian.13~trixie_amd64.deb",
+          "sha256": "sha256:2980f0c5ed7b2f2166032c378a1f9b51ffe06a69cdfc8b4a7f3c7d4d3e2c6bed",
+          "sizeBytes": "23328556"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce",
+          "distro": "debian",
+          "codename": "trixie",
+          "arch": "amd64",
+          "version": "5:29.10.2-1~debian.13~trixie",
+          "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/docker-ce_29.10.2-1~debian.13~trixie_amd64.deb",
+          "sha256": "sha256:65d17c2375af8ad5279245b3aa47ffa353321d4de1c25eabe17f8b1e42519d4c",
+          "sizeBytes": "24991004"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce-cli",
+          "distro": "debian",
+          "codename": "trixie",
+          "arch": "amd64",
+          "version": "5:29.10.2-1~debian.13~trixie",
+          "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/docker-ce-cli_29.10.2-1~debian.13~trixie_amd64.deb",
+          "sha256": "sha256:30db99b3dd3b948e9c18749307fdcaf55724c26f5b7a6a7a029dc0eb1ec95f67",
+          "sizeBytes": "8622920"
+        },
+        {
+          "component": "docker-compose",
+          "name": "docker-compose-plugin",
+          "distro": "debian",
+          "codename": "trixie",
+          "arch": "amd64",
+          "version": "5.8.1-1~debian.13~trixie",
+          "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/amd64/docker-compose-plugin_5.8.1-1~debian.13~trixie_amd64.deb",
+          "sha256": "sha256:94ba7becf78e18a02ce29f1d6d33a9baef0b71de040865130c5a37202387cf31",
+          "sizeBytes": "8496564"
+        },
+        {
+          "component": "docker-engine",
+          "name": "containerd.io",
+          "distro": "debian",
+          "codename": "trixie",
+          "arch": "arm64",
+          "version": "2.4.3-1~debian.13~trixie",
+          "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/arm64/containerd.io_2.4.3-1~debian.13~trixie_arm64.deb",
+          "sha256": "sha256:c39b255ba5f4852e412088a0d61eaf62faa1b9046409938ad2ba3a68ff36cac1",
+          "sizeBytes": "19614780"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce",
+          "distro": "debian",
+          "codename": "trixie",
+          "arch": "arm64",
+          "version": "5:29.10.2-1~debian.13~trixie",
+          "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/arm64/docker-ce_29.10.2-1~debian.13~trixie_arm64.deb",
+          "sha256": "sha256:a6b8b81a10a6cb8d0e1da9ba3de6b86a84749eccb73f31ed77466f389d7a8ec8",
+          "sizeBytes": "21391592"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce-cli",
+          "distro": "debian",
+          "codename": "trixie",
+          "arch": "arm64",
+          "version": "5:29.10.2-1~debian.13~trixie",
+          "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/arm64/docker-ce-cli_29.10.2-1~debian.13~trixie_arm64.deb",
+          "sha256": "sha256:3e06b164e51ed3cb233f21de5a875f99b9222cb872198c6a0cd70860d224bb1b",
+          "sizeBytes": "7413824"
+        },
+        {
+          "component": "docker-compose",
+          "name": "docker-compose-plugin",
+          "distro": "debian",
+          "codename": "trixie",
+          "arch": "arm64",
+          "version": "5.8.1-1~debian.13~trixie",
+          "url": "https://download.docker.com/linux/debian/dists/trixie/pool/stable/arm64/docker-compose-plugin_5.8.1-1~debian.13~trixie_arm64.deb",
+          "sha256": "sha256:9a1f6fa6c63624a88f0e4eee40ed727e9e31de934e98462f4ece68b37ab4f016",
+          "sizeBytes": "7253068"
+        },
+        {
+          "component": "docker-engine",
+          "name": "containerd.io",
+          "distro": "ubuntu",
+          "codename": "noble",
+          "arch": "amd64",
+          "version": "2.4.3-1~ubuntu.24.04~noble",
+          "url": "https://download.docker.com/linux/ubuntu/dists/noble/pool/stable/amd64/containerd.io_2.4.3-1~ubuntu.24.04~noble_amd64.deb",
+          "sha256": "sha256:ae3acbe649ceb2bb957d4267a6bc685e40f601370d7aff06d82af340b57ab044",
+          "sizeBytes": "23317532"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce",
+          "distro": "ubuntu",
+          "codename": "noble",
+          "arch": "amd64",
+          "version": "5:29.10.2-1~ubuntu.24.04~noble",
+          "url": "https://download.docker.com/linux/ubuntu/dists/noble/pool/stable/amd64/docker-ce_29.10.2-1~ubuntu.24.04~noble_amd64.deb",
+          "sha256": "sha256:bb6a19b365f9ee2dd41f1498ae097c89b81bbaab32c0823567b9bd4e7ea15ace",
+          "sizeBytes": "25002864"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce-cli",
+          "distro": "ubuntu",
+          "codename": "noble",
+          "arch": "amd64",
+          "version": "5:29.10.2-1~ubuntu.24.04~noble",
+          "url": "https://download.docker.com/linux/ubuntu/dists/noble/pool/stable/amd64/docker-ce-cli_29.10.2-1~ubuntu.24.04~noble_amd64.deb",
+          "sha256": "sha256:343ce3454629bf143d9a5f7adf0ada035e0cedfd77fd27c84fa0365fcfac4ff8",
+          "sizeBytes": "8623580"
+        },
+        {
+          "component": "docker-compose",
+          "name": "docker-compose-plugin",
+          "distro": "ubuntu",
+          "codename": "noble",
+          "arch": "amd64",
+          "version": "5.8.1-1~ubuntu.24.04~noble",
+          "url": "https://download.docker.com/linux/ubuntu/dists/noble/pool/stable/amd64/docker-compose-plugin_5.8.1-1~ubuntu.24.04~noble_amd64.deb",
+          "sha256": "sha256:9929835b00e60dadf2e8e7b843c2cd3fc3920cc3ea7148db4d1f15c9287eae10",
+          "sizeBytes": "8496796"
+        },
+        {
+          "component": "docker-engine",
+          "name": "containerd.io",
+          "distro": "ubuntu",
+          "codename": "noble",
+          "arch": "arm64",
+          "version": "2.4.3-1~ubuntu.24.04~noble",
+          "url": "https://download.docker.com/linux/ubuntu/dists/noble/pool/stable/arm64/containerd.io_2.4.3-1~ubuntu.24.04~noble_arm64.deb",
+          "sha256": "sha256:df45ce5175bd10447e7904750d4184a2e429dbb824f102b860db7b4bba2b50d1",
+          "sizeBytes": "19612472"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce",
+          "distro": "ubuntu",
+          "codename": "noble",
+          "arch": "arm64",
+          "version": "5:29.10.2-1~ubuntu.24.04~noble",
+          "url": "https://download.docker.com/linux/ubuntu/dists/noble/pool/stable/arm64/docker-ce_29.10.2-1~ubuntu.24.04~noble_arm64.deb",
+          "sha256": "sha256:9ffdb2d53008fd799245327eb1be220986506b1c3ffb40e2bf94148c2bfe3d04",
+          "sizeBytes": "21390628"
+        },
+        {
+          "component": "docker-engine",
+          "name": "docker-ce-cli",
+          "distro": "ubuntu",
+          "codename": "noble",
+          "arch": "arm64",
+          "version": "5:29.10.2-1~ubuntu.24.04~noble",
+          "url": "https://download.docker.com/linux/ubuntu/dists/noble/pool/stable/arm64/docker-ce-cli_29.10.2-1~ubuntu.24.04~noble_arm64.deb",
+          "sha256": "sha256:6c73ce9cf392101d20807ad6540070dfcf63c658e5f268f8338ceec6dee4741c",
+          "sizeBytes": "7416528"
+        },
+        {
+          "component": "docker-compose",
+          "name": "docker-compose-plugin",
+          "distro": "ubuntu",
+          "codename": "noble",
+          "arch": "arm64",
+          "version": "5.8.1-1~ubuntu.24.04~noble",
+          "url": "https://download.docker.com/linux/ubuntu/dists/noble/pool/stable/arm64/docker-compose-plugin_5.8.1-1~ubuntu.24.04~noble_arm64.deb",
+          "sha256": "sha256:e0c8b0f818e9060241810e3852486393ca906d02386d569956f1fa32ac92e30f",
+          "sizeBytes": "7251108"
+        }
+      ],
+      "binaries": [
+        {
+          "component": "frpc",
+          "version": "0.72.0",
+          "arch": "amd64",
+          "url": "https://github.com/fatedier/frp/releases/download/v0.72.0/frp_0.72.0_linux_amd64.tar.gz",
+          "sha256": "sha256:daf719b32ca2778770bb92955e231a07414d754378b9af328aa2642862479804",
+          "sizeBytes": "14564595",
+          "format": "tar.gz",
+          "member": "frp_0.72.0_linux_amd64/frpc",
+          "binarySha256": "sha256:522352244a4872beaa0ad6fa136c8cc8d2e993e72bcf49f9c8a1d9683770d80e",
+          "binarySizeBytes": "17461410"
+        },
+        {
+          "component": "frpc",
+          "version": "0.72.0",
+          "arch": "arm64",
+          "url": "https://github.com/fatedier/frp/releases/download/v0.72.0/frp_0.72.0_linux_arm64.tar.gz",
+          "sha256": "sha256:02180b857480302fd934e9ddbd50fe2f73229f99062f88756abc6de9df5e95cf",
+          "sizeBytes": "12925619",
+          "format": "tar.gz",
+          "member": "frp_0.72.0_linux_arm64/frpc",
+          "binarySha256": "sha256:b92f35651f25c45a414542d72150474688b6320af03192febcb418e0b4cf2644",
+          "binarySizeBytes": "15532194"
+        },
+        {
+          "component": "restic",
+          "version": "0.20.0",
+          "arch": "amd64",
+          "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_linux_amd64.bz2",
+          "sha256": "sha256:0ccd9fa7885074a24603b051e01bf9bd8b5e45d6a1791e9d9887e9e9372107f7",
+          "sizeBytes": "12639573",
+          "format": "bz2",
+          "member": "",
+          "binarySha256": "sha256:c109579d3a1a4d26094bef5400ac5645fceb1043414c05f51b8fb48272001c72",
+          "binarySizeBytes": "39133344"
+        },
+        {
+          "component": "restic",
+          "version": "0.20.0",
+          "arch": "arm64",
+          "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_linux_arm64.bz2",
+          "sha256": "sha256:1188daded239bccb5952a01d2ad33e77a0d3dc34f9d9fc1e7fdda618d44938ef",
+          "sizeBytes": "11274882",
+          "format": "bz2",
+          "member": "",
+          "binarySha256": "sha256:763416877dfa22cd26ac032b9cf45ea3f3363c6dad1070fa97044e4b7cf90e7b",
+          "binarySizeBytes": "35979424"
+        }
+      ],
+      "images": [
+        {
+          "component": "traefik",
+          "version": "3.8.2",
+          "reference": "docker.io/library/traefik",
+          "digest": "sha256:72627d0bb6cf903d5bf83bc5c7ed623172b1d1abc3dd750cc00fb8f6890fe531",
+          "platformDigests": [
+            {
+              "arch": "amd64",
+              "digest": "sha256:46854f008e3e93eddbaaa5c8becee4e69cae62a019455f155a4c995e8263c429"
+            },
+            {
+              "arch": "arm64",
+              "digest": "sha256:d7cc61a685c485ff47423c43c4408e9f21ff50225ab86e42e96190074d80541b"
             }
           ]
         }
