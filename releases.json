@@ -3,8 +3,8 @@
   "environments": [
     {
       "name": "staging",
-      "stable": "0.1.0",
-      "rollout": "0.4.1",
+      "stable": "0.4.1",
+      "rollout": "",
       "minVersion": "0.1.0"
     }
   ],
