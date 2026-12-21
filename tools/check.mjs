@@ -14,6 +14,8 @@
 //   L8  engine skew: each component set's engineFloor is at or below the Docker Engine pin of its own set and of the
 //       set of every release its release may update from
 //   L9  every component set pins restic at or above 0.20.0 and frpc at or above 0.72.0 and below 0.78.0
+//   L10 drill releases (drill = true): never an environment's stable, the rollout of staging only, never the
+//       replacement of a withdrawn version
 //
 // L2's release assets and L6 read the releases of Pilae/agent through the GitHub REST API, with the token in
 // AGENT_RELEASES_READ_TOKEN, else GITHUB_TOKEN, else none (enough once Pilae/agent is public). --offline skips them.
@@ -59,6 +61,8 @@ export const COMPOSE_FLOOR = '5.3.0';
 export const RESTIC_FLOOR = '0.20.0';
 export const FRPC_FLOOR = '0.72.0';
 export const FRPC_CEILING = '0.78.0';
+// The only environment that may roll a drill release out.
+export const DRILL_ENVIRONMENT = 'staging';
 
 // The values of `check` in an index refusal, per check; the first is the default. L9 reports `restic` or `frpc`.
 export const CHECK_CODES = {
@@ -71,6 +75,7 @@ export const CHECK_CODES = {
   L7: ['compose'],
   L8: ['engine-skew'],
   L9: ['restic', 'frpc'],
+  L10: ['drill'],
 };
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -660,6 +665,40 @@ function checkResticAndFrpc(index, report) {
   });
 }
 
+// ---------- L10 ----------
+
+// A drill release fails on purpose: it is rolled out in staging only, never becomes stable and never replaces a
+// withdrawn version.
+function checkDrills(index, report) {
+  const drills = new Set(index.releases.filter((r) => r.drill === true).map((r) => r.version));
+  if (drills.size === 0) return;
+  index.environments.forEach((env, i) => {
+    const field = `/environments/${i}`;
+    const name = env.name;
+    if (drills.has(env.stable)) {
+      report.add('L10', 'stable-drill', `${field}/stable`, `${name}: stable ${env.stable} is a drill release`);
+    }
+    if (name !== DRILL_ENVIRONMENT && drills.has(env.rollout)) {
+      report.add(
+        'L10',
+        'rollout-drill-outside-staging',
+        `${field}/rollout`,
+        `${name}: rollout ${env.rollout} is a drill release, which only ${DRILL_ENVIRONMENT} may roll out`,
+      );
+    }
+  });
+  index.withdrawn.forEach((entry, i) => {
+    if (drills.has(entry.replacement)) {
+      report.add(
+        'L10',
+        'replacement-drill',
+        `/withdrawn/${i}/replacement`,
+        `the replacement of ${entry.version}, ${entry.replacement}, is a drill release`,
+      );
+    }
+  });
+}
+
 // ---------- Reading the agent's releases ----------
 
 export class GitHubError extends Error {
@@ -993,17 +1032,18 @@ function checkOffline({ index, base, now }) {
   checkCompose(value, report);
   checkEngineSkew(value, report);
   checkResticAndFrpc(value, report);
+  checkDrills(value, report);
   return { report, value, previous };
 }
 
-// Checks an index without reading the agent's releases: L1, the download URLs of L2, L3, L4, L5, L7, L8 and L9.
+// Checks an index without reading the agent's releases: L1, the download URLs of L2, L3, L4, L5, L7, L8, L9 and L10.
 // `index` and `base` are the bytes of releases.json and of its previous version, or null when the file does not
 // exist. Returns the failures: {check, code, rule, field, message}.
 export function checkIndex({ index, base = null, now = new Date() }) {
   return checkOffline({ index, base, now }).report.errors;
 }
 
-// Checks an index with L1 to L9. `client` reads the agent's releases (githubClient(), or a stand-in with the same
+// Checks an index with L1 to L10. `client` reads the agent's releases (githubClient(), or a stand-in with the same
 // three methods); null skips L2's release assets and L6.
 export async function checkIndexAndReleases({ index, base = null, now = new Date(), client = null }) {
   const { report, value, previous } = checkOffline({ index, base, now });
@@ -1094,8 +1134,8 @@ async function main(argv) {
   }
   console.log(
     options.offline
-      ? `${options.index}: L1, L3 to L5, L7 to L9 and the download URLs of L2 pass; release assets (L2) and L6 not read (--offline)`
-      : `${options.index}: L1 to L9 pass`,
+      ? `${options.index}: L1, L3 to L5, L7 to L10 and the download URLs of L2 pass; release assets (L2) and L6 not read (--offline)`
+      : `${options.index}: L1 to L10 pass`,
   );
   return 0;
 }
