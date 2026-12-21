@@ -28,10 +28,11 @@ Every change is a pull request to `main`. Nobody pushes to `main` directly.
 | Change | Opened by |
 |---|---|
 | A new release entry, with `rollout` set to its version in every listed environment | The release workflow of the agent, through its publishing app |
+| A drill release entry (`drill` true), with `rollout` set to its version in `staging` only. A drill release fails on purpose so that automatic rollback can be tested on test machines; it is never `stable`. A founder merges it once the current `staging` rollout has completed | The release workflow of the agent, through its publishing app |
 | `fastLane` and its reason | A founder |
 | `stable` moves | A founder, once the control plane shows the rollout of that version completed in that environment. Before the control plane first imports the index, no rollout exists and a move needs none |
 | `minVersion` moves | A founder |
-| A withdrawal (after moving `stable` and `rollout` off the version) | A founder |
+| A withdrawal (after moving `stable` and `rollout` off the version) | A founder. A drill release is withdrawn, with no replacement, within 24 hours of the end of its test |
 
 ## Rules
 
@@ -59,6 +60,7 @@ Every change is a pull request to `main`. Nobody pushes to `main` directly.
 | L7 | A component set that does not pin `docker-compose` in 5.x at or above 5.3.0 |
 | L8 | A component set whose `engineFloor` is above the `docker-engine` pin of its own set, or of the set of any listed release its release may update from (at or above its `minUpgradeFrom`; empty: the lowest `minVersion`) |
 | L9 | A component set that does not pin `restic` at or above 0.20.0, or `frpc` at or above 0.72.0 and below 0.78.0 |
+| L10 | A drill release (`drill` true) that is the `stable` of any environment, the `rollout` of an environment other than `staging`, or the `replacement` of a withdrawn version |
 
 L2 and L6 read Pilae/agent through the GitHub REST API. While that repository is private, the `check` job reads it with
 the repository secret `AGENT_RELEASES_READ_TOKEN` (a read-only token); once it is public the workflow's own token is

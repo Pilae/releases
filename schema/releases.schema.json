@@ -280,6 +280,10 @@
           "type": "string",
           "pattern": "^(https://[^\\s]+)?$",
           "maxLength": 256
+        },
+        "drill": {
+          "description": "A drill release: built to fail on purpose, rolled out in staging only, never stable and never a replacement. Absent: false.",
+          "type": "boolean"
         }
       }
     },
