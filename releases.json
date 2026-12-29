@@ -6,6 +6,12 @@
       "stable": "0.6.0",
       "rollout": "0.6.1",
       "minVersion": "0.1.0"
+    },
+    {
+      "name": "production",
+      "stable": "0.6.1",
+      "rollout": "",
+      "minVersion": "0.6.1"
     }
   ],
   "releases": [
