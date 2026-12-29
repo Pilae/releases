@@ -10,7 +10,7 @@
     {
       "name": "production",
       "stable": "0.6.1",
-      "rollout": "0.7.0",
+      "rollout": "",
       "minVersion": "0.6.1"
     }
   ],
