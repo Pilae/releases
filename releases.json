@@ -4,7 +4,7 @@
     {
       "name": "staging",
       "stable": "0.6.0",
-      "rollout": "0.7.0",
+      "rollout": "0.7.1",
       "minVersion": "0.1.0"
     },
     {
@@ -350,6 +350,34 @@
       "minUpgradeFrom": "",
       "minGateVersion": "",
       "notesUrl": "https://github.com/Pilae/agent/releases/tag/v0.7.0"
+    },
+    {
+      "version": "0.7.1",
+      "publishedAt": "2026-12-30T16:31:02Z",
+      "sourceCommit": "d79959c6af60c45a88c8ae916a84e0d3fc4f3fb4",
+      "protocolRev": 1,
+      "artifacts": [
+        {
+          "arch": "amd64",
+          "url": "https://github.com/Pilae/agent/releases/download/v0.7.1/pilae_0.7.1_linux_amd64.tar.gz",
+          "sha256": "sha256:536266db23a98ded204cbdc6b6354fff0b6d31ada82f4abf364ba87afcaf68e2",
+          "sizeBytes": "19481601",
+          "binarySha256": "sha256:65445101df15074ee64497c6a60656c15119d2c9ce5dd3bd7969815020379640",
+          "binarySizeBytes": "49737888"
+        },
+        {
+          "arch": "arm64",
+          "url": "https://github.com/Pilae/agent/releases/download/v0.7.1/pilae_0.7.1_linux_arm64.tar.gz",
+          "sha256": "sha256:0a7d729c5ae8136b50871177652730000bdad1430a7370f11bc743b93fb1a13b",
+          "sizeBytes": "17651431",
+          "binarySha256": "sha256:430cd9da345de8c194794eca5f88309715754e6bebcf7698e6dca0ca52977a09",
+          "binarySizeBytes": "45351072"
+        }
+      ],
+      "componentSet": "cs-2026-12-28",
+      "minUpgradeFrom": "",
+      "minGateVersion": "",
+      "notesUrl": "https://github.com/Pilae/agent/releases/tag/v0.7.1"
     }
   ],
   "componentSets": [
